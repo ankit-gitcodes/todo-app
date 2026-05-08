@@ -1,44 +1,29 @@
-print("1. Add Task")
-print("2. View Tasks")
-print("3. Delete Task")
-print("4. Exit")
-while True:
-    try:
-        choice = int(input("Choose an option: "))
-    except ValueError:
-        print("Invalid input. Please enter a number.")
-        continue
-    if choice == 1:
-        try:
-            task = input("Enter a task: ")
-        except Exception as e:
-            print("enter a valid task.")
-        else:
-            with open("tasks.txt", "a") as file:
-                file.write(task + "\n")
-    elif choice == 2:
-        with open("tasks.txt", "r") as file:
-            tasks = file.readlines()
-        for i in tasks:
-            print("Tasks:" + i.strip())
-    elif choice == 3:
-        with open("tasks.txt", "r") as file:
-            tasks = file.readlines()
-        for i in range(0, len(tasks)):
-            print(str(i+1) + ". " + tasks[i].strip())
-        try:
-            task_num = int(input("Enter the number of the task to delete: "))
-        except ValueError:
-            print("Invalid input. Please enter a number.")
-            continue
-        try:
-            tasks.pop(task_num-1)
-        except IndexError:
-            print("Invalid task number.")
-        else:
-            with open("tasks.txt", "w") as file:
-                file.writelines(tasks)
-    elif choice == 4:
-        break
-    else:
-        print("Invalid option. Please try again.")
+import tkinter as tk
+
+list = []
+
+def ttask():
+    task = entry.get()
+    if task != "":
+        list.append(task)
+        listbox.insert(tk.END, task)
+        entry.delete(0, tk.END)
+def delete_task():
+    selected = listbox.curselection()
+    if selected:
+        index = selected[0]
+        listbox.delete(index)
+        list.pop(index)
+
+root = tk.Tk(screenName=None, baseName=None, className='To-Do-List', useTk=1)
+lable = tk.Label(root, text="input")
+entry = tk.Entry(root)
+lable.grid(row=0, column=0)
+entry.grid(row=0, column=1)
+button = tk.Button(root, text="Add Task", command = ttask)
+button.grid(row=1, column=0, columnspan=2)
+listbox = tk.Listbox(root)
+listbox.grid(row=2, column=0, columnspan=2)
+delete_btn = tk.Button(root, text="Delete Task", command=delete_task)
+delete_btn.grid(row=3, column=0, columnspan=2)
+root.mainloop()
