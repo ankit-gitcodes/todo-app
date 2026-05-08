@@ -24,10 +24,5 @@ It allows users to manage their daily tasks directly from the terminal.
 3. Delete Task
 4. Exit
 
-# 🔮 Future Improvements
-- Add task deadlines
-- Mark tasks as completed
-- Build a GUI version
-
 # 👨‍💻 Author
 Ankit
