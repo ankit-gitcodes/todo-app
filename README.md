@@ -20,19 +20,22 @@ This app allows users to add, view, and delete tasks using an interactive interf
 
 1. Make sure Python is installed
 2. Open terminal in project folder
-3. Run the program:
-    python todo_app.py
+3. Run:
+   python todo_gui.py
 
-# 📌 Example Menu
-1. Add Task
-2. View Tasks
-3. Delete Task
-4. Exit
+## 📌 How It Works
 
-# 🔮 Future Improvements
-- Add task deadlines
-- Mark tasks as completed
-- Build a GUI version
+* Enter a task in the input box
+* Click "Add Task" to add it to the list
+* Select a task and click "Delete Task" to remove it
 
-# 👨‍💻 Author
+## 🔮 Future Improvements
+
+* Save tasks to file (persistent storage)
+* Add task editing feature
+* Improve UI design
+* Add scroll bar for large lists
+
+## 👨‍💻 Author
+
 Ankit
